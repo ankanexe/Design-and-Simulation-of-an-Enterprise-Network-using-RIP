@@ -1,0 +1,41 @@
+! ============================================================================
+! Router0 (Branch A / LAN0 Core Gateway) — Improved Cisco IOS Configuration
+! Topic: Design and Simulation of an Enterprise Network using RIP (BTS59116)
+! Model: Router-PT (Cisco Packet Tracer)
+! ============================================================================
+enable
+configure terminal
+hostname Router0
+no ip domain-lookup
+!
+interface fastethernet 0/0
+ description LAN0 - Switch0 (PC1 192.168.1.10, PC2 192.168.1.11)
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+!
+interface serial 2/0
+ description WAN Link to Router1 Se2/0 (DCE End)
+ ip address 10.0.1.1 255.255.255.0
+ clock rate 64000
+ no shutdown
+!
+interface serial 3/0
+ description WAN Link to Router2 Se3/0 (DTE End)
+ ip address 10.0.3.2 255.255.255.0
+ no shutdown
+!
+router rip
+ version 2
+ no auto-summary
+ passive-interface fastethernet 0/0
+ network 192.168.1.0
+ network 10.0.0.0
+!
+end
+write memory
+!
+! Verification Commands:
+!   show ip interface brief
+!   show ip protocols
+!   show ip route
+!   show ip route rip
